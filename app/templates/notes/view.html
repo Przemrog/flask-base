@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="UTF-8"/><title>{{ note.title }}</title></head>
+<body>
+<a href="/notes">&larr; Notatki</a>
+<h2>{{ note.title }}</h2>
+<p style="color:#777">id={{ note.id }}, owner={{ note.owner_id }}</p>
+<!-- [OWASP A05 - Stored XSS] tresc renderowana bez kodowania (filtr | safe) - celowo w wariancie bazowym.
+     Jinja2 domyslnie koduje wyjscie; wariant utwardzony usunie filtr | safe. -->
+<div>{{ note.body | safe }}</div>
+<p>
+    <a href="/notes/{{ note.id }}/edit">Edytuj</a>
+    <form method="post" action="/notes/{{ note.id }}/delete" style="display:inline">
+        <button type="submit">Usun</button>
+    </form>
+</p>
+</body></html>
